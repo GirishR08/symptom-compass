@@ -123,7 +123,7 @@ export function analyzeData(entries: DayEntry[]): AnalysisResult {
     const r = pearson(vals, severity);
     const p = approxPValue(r, n);
     const sig = p < 0.05;
-    const direction = r > 0 ? "increases" : "decreases";
+    const direction: "increases" | "decreases" = r > 0 ? "increases" : "decreases";
 
     const flareVals = vals.filter((_, i) => flareMask[i]);
     const goodVals = vals.filter((_, i) => goodMask[i]);
@@ -161,27 +161,27 @@ export function analyzeData(entries: DayEntry[]): AnalysisResult {
   const CARD_COLORS = ["rose", "amber", "emerald"];
   const insightCards: InsightCard[] = topCorr.map((c, i) => {
     const diff = Math.abs(c.flareDayAvg - c.goodDayAvg).toFixed(1);
-    const flareLabel = c.key === "sleep_hours"
+    const flareLabel = c.factor === "sleep_hours"
       ? `${c.flareDayAvg}h sleep`
-      : c.key === "stress_level"
+      : c.factor === "stress_level"
       ? `${c.flareDayAvg}/10 stress`
-      : c.key === "activity_minutes"
+      : c.factor === "activity_minutes"
       ? `${c.flareDayAvg} min activity`
-      : c.key === "weather_change"
+      : c.factor === "weather_change"
       ? `${c.flareDayAvg}°F weather shift`
-      : c.key === "outdoor_time"
+      : c.factor === "outdoor_time"
       ? `${c.flareDayAvg} min outdoors`
       : `${c.flareDayAvg}h screen`;
 
-    const goodLabel = c.key === "sleep_hours"
+    const goodLabel = c.factor === "sleep_hours"
       ? `${c.goodDayAvg}h sleep`
-      : c.key === "stress_level"
+      : c.factor === "stress_level"
       ? `${c.goodDayAvg}/10 stress`
-      : c.key === "activity_minutes"
+      : c.factor === "activity_minutes"
       ? `${c.goodDayAvg} min activity`
-      : c.key === "weather_change"
+      : c.factor === "weather_change"
       ? `${c.goodDayAvg}°F weather shift`
-      : c.key === "outdoor_time"
+      : c.factor === "outdoor_time"
       ? `${c.goodDayAvg} min outdoors`
       : `${c.goodDayAvg}h screen`;
 
